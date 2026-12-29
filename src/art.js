@@ -3,19 +3,19 @@ const ink = '#2a1d17';
 // Original cast: upright cartoon dogs with their own colours, clothes and markings.
 const looks = {
   ibai: {
-    fur: '#d9a54a', light: '#f6dfa8', ear: '#a8722c', ears: 'floppy', size: 0.82,
+    fur: '#7FB2E6', light: '#F2E3A5', ear: '#3F6FB6', ears: 'floppy', size: 0.82, spots: '#2B4A81',
     top: '#3f9b5a', topDark: '#2c7442', bottom: '#3b5b8c', shoes: '#e0533f', outfit: 'tee',
   },
   irati: {
-    fur: '#f4ead5', light: '#fffaf0', ear: '#8b5a34', ears: 'round', size: 0.72, spots: '#8b5a34',
+    fur: '#F09A56', light: '#F7E0B6', ear: '#C9662D', ears: 'round', size: 0.72, spots: '#9C4A1E',
     top: '#ffcf3f', topDark: '#d9a520', bottom: '#ffcf3f', shoes: '#4fb06b', outfit: 'raincoat',
   },
   lur: {
-    fur: '#7a4a2e', light: '#c69a72', ear: '#55301c', ears: 'long', size: 0.98,
+    fur: '#E3A463', light: '#F5E4C5', ear: '#B9743B', ears: 'long', size: 0.98, spots: '#8E5425',
     top: '#9b6ad3', topDark: '#7547a8', bottom: '#2f3f57', shoes: '#f2efe6', outfit: 'sweater',
   },
   aitor: {
-    fur: '#a39886', light: '#ddd3c0', ear: '#6e6455', ears: 'tipped', size: 1, brows: true,
+    fur: '#5D86C3', light: '#F2E3A5', ear: '#3F6FB6', ears: 'tipped', size: 1, brows: true, spots: '#22385E',
     top: '#c2a66a', topDark: '#94794a', bottom: '#5b4a35', shoes: '#4a3525', outfit: 'explorer',
   },
 };
