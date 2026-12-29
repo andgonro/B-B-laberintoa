@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#152b2a">
+    <title>The Lantern Trail</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand" data-text="brand"></span>
+      <label class="language">
+        <span data-text="language"></span>
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="eu" lang="eu">Euskara</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <section id="title-screen" class="screen cover" aria-labelledby="title">
+        <div class="hero-lantern" aria-hidden="true"></div>
+        <div class="family-lineup" aria-hidden="true"></div>
+        <p class="eyebrow" data-text="tagline"></p>
+        <h1 id="title" data-text="title"></h1>
+        <p data-text="intro"></p>
+        <div class="cover-buttons">
+          <button id="continue" class="primary" type="button" hidden></button>
+          <button id="start" class="primary" data-text="start"></button>
+        </div>
+        <p class="rotate-hint" data-text="rotate"></p>
+        <p class="small" data-text="session"></p>
+      </section>
+
+      <section id="play-screen" class="screen play" aria-labelledby="level-title" hidden>
+        <div class="play-header">
+          <button id="top-restart" class="top-restart" type="button" data-label="restart" aria-describedby="level-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4v6h6"/><path d="M4.6 15a8.5 8.5 0 1 0 2-8.8L2.5 10"/></svg>
+          </button>
+          <div class="play-title">
+            <p id="stage" class="eyebrow"></p>
+            <h1 id="level-title" class="visually-hidden" tabindex="-1"></h1>
+          </div>
+          <div class="notice-wrap">
+            <span id="notice-portrait" class="notice-portrait" aria-hidden="true"></span>
+            <p id="notice" class="notice" role="status"></p>
+          </div>
+          <div class="header-badges">
+            <div id="timer" class="timer" role="timer">
+              <span class="timer-icon" aria-hidden="true"></span>
+              <span id="timer-text" class="timer-text"></span>
+              <span class="timer-bar" aria-hidden="true"><span id="timer-fill" class="timer-fill"></span></span>
+            </div>
+            <p id="stars" class="badge"></p>
+          </div>
+        </div>
+        <div class="layout">
+          <div class="play-area">
+            <div class="board-wrap">
+              <div id="board" class="board" role="region" tabindex="0" aria-describedby="board-status"></div>
+              <button class="edge-arrow up" data-move="up" data-label="up" type="button" tabindex="-1">&#708;</button>
+              <button class="edge-arrow down" data-move="down" data-label="down" type="button" tabindex="-1">&#709;</button>
+              <button class="edge-arrow left" data-move="left" data-label="left" type="button" tabindex="-1">&lsaquo;</button>
+              <button class="edge-arrow right" data-move="right" data-label="right" type="button" tabindex="-1">&rsaquo;</button>
+              <div id="info-panel" class="info-panel" role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
+                <div class="info-card">
+                  <p id="info-eyebrow" class="eyebrow" hidden></p>
+                  <h2 id="info-title"></h2>
+                  <div id="info-body" class="info-body"></div>
+                  <button id="info-close" class="primary" type="button"></button>
+                </div>
+              </div>
+            </div>
+            <div id="trail-progress" class="trail-progress" role="img" hidden></div>
+            <p id="board-status" class="visually-hidden" aria-live="polite"></p>
+          </div>
+          <div class="movement" id="movement" role="group" data-label="family">
+            <div id="pad-team" class="pad-team"></div>
+            <button class="help" id="pad-help" type="button" data-label="help" aria-haspopup="menu" aria-expanded="false" aria-controls="help-menu">?</button>
+            <div id="help-menu" class="help-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-info="hint" data-text="hint"></button>
+              <button type="button" role="menuitem" data-info="legend" data-text="legend"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="end-screen" class="screen cover" aria-labelledby="end-title" hidden>
+        <div class="hero-lantern" aria-hidden="true"></div>
+        <div class="family-lineup celebrate" aria-hidden="true"></div>
+        <p class="eyebrow" data-text="celebration"></p>
+        <h1 id="end-title" tabindex="-1" data-text="endingTitle"></h1>
+        <p data-text="ending"></p>
+        <p id="final-stars" class="badge"></p>
+        <button id="replay" class="primary" data-text="replay"></button>
+      </section>
+    </main>
+
+    <dialog id="time-up" class="time-up" aria-labelledby="time-up-title" aria-describedby="time-up-text">
+      <div class="time-up-art" aria-hidden="true"></div>
+      <p id="time-up-eyebrow" class="eyebrow"></p>
+      <h2 id="time-up-title"></h2>
+      <p id="time-up-text"></p>
+      <button id="time-up-restart" class="primary" type="button" data-text="restart"></button>
+    </dialog>
+
+    <dialog id="crossing" aria-labelledby="question" aria-describedby="question-clue">
+      <p class="eyebrow" data-text="puzzle"></p>
+      <h2 id="question"></h2>
+      <p id="question-clue"></p>
+      <div id="answers" class="answer-buttons"></div>
+      <button id="close-crossing" data-text="backToMaze"></button>
+    </dialog>
+  </body>
+</html>
