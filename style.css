@@ -94,13 +94,6 @@ main, .topbar {
 
 .brand::before { content: '✦ '; color: #ffe9a6; }
 
-.language {
-  display: flex;
-  gap: .45rem;
-  align-items: center;
-  font-size: .9rem;
-}
-
 button, select {
   font: inherit;
   font-weight: 700;
@@ -756,6 +749,7 @@ h2 { font-size: 1.2rem; line-height: 1.2; }
 }
 
 .help-menu button { border-radius: .7rem; }
+.help-menu .switch-language::before { content: '🌐 '; }
 
 .board-wrap { position: relative; }
 .info-panel[hidden], .help-menu[hidden] { display: none; }

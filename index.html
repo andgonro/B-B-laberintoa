@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="eu">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,13 +11,6 @@
   <body>
     <header class="topbar">
       <span class="brand" data-text="brand"></span>
-      <label class="language">
-        <span data-text="language"></span>
-        <select id="language">
-          <option value="en" lang="en">English</option>
-          <option value="eu" lang="eu">Euskara</option>
-        </select>
-      </label>
     </header>
     <main>
       <section id="title-screen" class="screen cover" aria-labelledby="title">
@@ -82,6 +75,7 @@
             <div id="help-menu" class="help-menu" role="menu" hidden>
               <button type="button" role="menuitem" data-info="hint" data-text="hint"></button>
               <button type="button" role="menuitem" data-info="legend" data-text="legend"></button>
+              <button id="switch-language" class="switch-language" type="button" role="menuitem" data-text="otherLanguage"></button>
             </div>
           </div>
         </div>

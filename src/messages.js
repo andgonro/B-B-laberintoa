@@ -5,7 +5,7 @@ export const markTiles = {
 
 export const messages = {
   en: {
-    brand: 'Trail Club', language: 'Language', tagline: 'A family maze adventure',
+    brand: 'Trail Club', language: 'Language', otherLanguage: 'Euskaraz', otherLanguageCode: 'eu', tagline: 'A family maze adventure',
     title: 'The Lantern Trail',
     intro: 'The wind blew out the neighborhood lanterns! Join the family — Ibai, Irati, Mama Lur and Papa Aitor — solve every maze from the garden to the town festival, and light the trail before the celebration. Every maze has its own clock, so keep moving!',
     start: 'Start the trail', rotate: 'Turn your phone sideways for a bigger maze.', session: 'Play at your own pace. Your progress is saved on this device, so you can continue later.',
@@ -154,7 +154,7 @@ export const messages = {
     festivalStory: 'Music drifts from the town square. Light the final lantern and the celebration can begin!',
   },
   eu: {
-    brand: 'Bideko kluba', language: 'Hizkuntza', tagline: 'Familian jolasteko labirinto-abentura',
+    brand: 'Bideko kluba', language: 'Hizkuntza', otherLanguage: 'In English', otherLanguageCode: 'en', tagline: 'Familian jolasteko labirinto-abentura',
     title: 'Farolen bidea',
     intro: 'Haizeak auzoko farolak itzali ditu! Lagundu familiari —Ibai, Irati, Lur ama eta Aitor aita— labirinto guztiak zeharkatzen, lorategitik herriko jairaino, eta bidea argitzen ospakizuna hasi aurretik. Labirinto bakoitzak bere erlojua du; ez gelditu!',
     start: 'Hasi ibilbidea', rotate: 'Jarri mugikorra etzanda, labirintoa handiago ikusteko.', session: 'Jolastu lasai, presarik gabe. Zure aurrerapena gailu honetan gordetzen da, eta geroago jarraitu ahal izango duzu.',
