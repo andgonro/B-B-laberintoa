@@ -405,7 +405,7 @@ function render() {
     return;
   }
   const level = levels[state.index];
-  setText('stage', text('level', { number: state.index + 1, total: levels.length }));
+  setText('stage', text('level', { number: state.index + 1 }));
   setText('level-title', text(`${level.id}Title`));
   setText('stars', stars);
   renderBoard(level);
@@ -476,7 +476,7 @@ function fillInfo() {
   const intro = infoOpen === 'intro';
   infoPanel.classList.toggle('intro', intro);
   byId('info-eyebrow').hidden = !intro;
-  setText('info-eyebrow', text('level', { number: state.index + 1, total: levels.length }));
+  setText('info-eyebrow', text('level', { number: state.index + 1 }));
   setText('info-title', intro ? text(`${level.id}Title`) : text(infoOpen));
   setText('info-close', text(intro ? 'go' : 'backToMaze'));
   if (intro) {
