@@ -520,6 +520,10 @@ function fitBoard(level) {
 
 // The help panel and the maze intro pause the maze: the clock stops and no moves are taken until it closes.
 let infoOpen = null;
+// Level just finished, shown in the "well done" pop-up that offers the next level or the map.
+let lastCleared = null;
+// These pop-ups need a button press: tapping outside or Escape does not close them.
+const mustAnswer = (kind) => kind === 'intro' || kind === 'cleared';
 const helpButton = byId('pad-help');
 const helpMenu = byId('help-menu');
 const infoPanel = byId('info-panel');
@@ -533,12 +537,19 @@ function toggleHelpMenu(open = helpMenu.hidden) {
 function fillInfo() {
   const level = levels[state.index];
   const intro = infoOpen === 'intro';
+  const done = infoOpen === 'cleared';
   infoPanel.classList.toggle('intro', intro);
-  byId('info-eyebrow').hidden = !intro;
-  setText('info-eyebrow', text('level', { number: state.index + 1 }));
-  setText('info-title', intro ? text(`${level.id}Title`) : text(infoOpen));
-  setText('info-close', text(intro ? 'go' : 'backToMaze'));
-  if (intro) {
+  infoPanel.classList.toggle('cleared', done);
+  byId('info-eyebrow').hidden = !intro && !done;
+  byId('info-map').hidden = !done;
+  setText('info-eyebrow', text('level', { number: (done ? lastCleared.index : state.index) + 1 }));
+  setText('info-title', intro ? text(`${level.id}Title`) : text(done ? 'clearedTitle' : infoOpen));
+  setText('info-close', text(intro ? 'go' : done ? 'nextLevel' : 'backToMaze'));
+  if (done) {
+    const message = document.createElement('p');
+    message.textContent = text('clearedText', { number: lastCleared.index + 1, count: lastCleared.stars });
+    byId('info-body').replaceChildren(message);
+  } else if (intro) {
     const story = document.createElement('p');
     story.textContent = text(`${level.id}Story`);
     byId('info-body').replaceChildren(story);
@@ -586,12 +597,13 @@ function send(action) {
   state = play(levels, state, action);
   if (state.index !== previous || action.type === 'restart') elapsed = 0;
   if (state.index !== previous || state.finished) {
+    lastCleared = { index: previous, stars: before.stars.length };
     cleared.set(previous, Math.max(cleared.get(previous) ?? 0, before.stars.length));
     mapFocus = state.finished ? previous : state.index;
   }
   render();
   if (state.finished) byId('end-title').focus();
-  else if (state.index !== previous) showInfo('intro');
+  else if (state.index !== previous) showInfo('cleared');
 }
 
 function stopWalking() {
@@ -712,9 +724,13 @@ helpMenu.addEventListener('keydown', (event) => {
 document.addEventListener('pointerdown', (event) => {
   if (!helpMenu.hidden && !helpMenu.contains(event.target) && !helpButton.contains(event.target)) toggleHelpMenu(false);
 });
-byId('info-close').addEventListener('click', closeInfo);
+byId('info-close').addEventListener('click', () => {
+  if (infoOpen === 'cleared') showInfo('intro');
+  else closeInfo();
+});
+byId('info-map').addEventListener('click', showMap);
 infoPanel.addEventListener('pointerdown', (event) => {
-  if (event.target === infoPanel && infoOpen !== 'intro') closeInfo();
+  if (event.target === infoPanel && !mustAnswer(infoOpen)) closeInfo();
 });
 for (const button of document.querySelectorAll('[data-move]')) {
   const direction = button.dataset.move;
@@ -752,12 +768,14 @@ dialog.addEventListener('cancel', (event) => {
 });
 playScreen.addEventListener('keydown', (event) => {
   if (infoOpen !== null) {
-    if (event.key === 'Escape' && infoOpen !== 'intro') {
+    if (event.key === 'Escape' && !mustAnswer(infoOpen)) {
       event.preventDefault();
       closeInfo();
     } else if (event.key === 'Tab') {
       event.preventDefault();
-      byId('info-close').focus();
+      const buttons = [...infoPanel.querySelectorAll('.info-actions button:not([hidden])')];
+      const at = buttons.indexOf(document.activeElement);
+      buttons[(at + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
     }
     return;
   }

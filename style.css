@@ -784,6 +784,12 @@ h2 { font-size: 1.2rem; line-height: 1.2; }
 .info-panel.intro .info-body p { margin: 0; line-height: 1.5; }
 }
 .info-card h2 { margin: 0; }
+.info-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.info-actions button { flex: 1 1 9rem; }
+.info-actions [hidden] { display: none; }
+.info-panel.cleared .info-card { text-align: center; }
+.info-panel.cleared .info-card h2 { font-size: clamp(1.5rem, 5vw, 2.1rem); }
+.info-panel.cleared .info-body p { margin: 0; line-height: 1.5; }
 .info-hint { display: flex; align-items: flex-start; gap: .7rem; }
 .info-hint .portrait { flex: none; width: 3rem; height: 3.4rem; }
 .info-hint .portrait svg { width: 100%; height: 100%; overflow: visible; }

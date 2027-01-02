@@ -12,7 +12,7 @@ python -m http.server --bind 127.0.0.1 8000
 
 Open http://127.0.0.1:8000 in a modern browser. For a physical tablet, open the game from a static host reachable by that device; the loopback address above is only for the device running the server. The game needs no build, account, or external assets.
 
-- **Trail map:** The game opens on a trail map that scrolls sideways (swipe, the ‹ › buttons, the mouse wheel or the arrow keys). Every level is open, so tap any of the 23 round level buttons to play it. The family stands on the suggested level, and levels finished during this visit get a ✓ and their stars. To go back to the map during a maze, pick **Trail map** in the **?** help menu.
+- **Trail map:** The game opens on a trail map that scrolls sideways (swipe, the ‹ › buttons, the mouse wheel or the arrow keys). Every level is open, so tap any of the 23 round level buttons to play it. The family stands on the suggested level, and levels finished during this visit get a ✓ and their stars. After each level a **Well done!** pop-up offers **Next level** or **Trail map**. To go back to the map during a maze, pick **Trail map** in the **?** help menu.
 - **Maze intro:** Each new maze opens with a card showing its name and story. The clock waits until you press **Start**.
 - **Move:** Arrow keys, WASD, or the ‹ › ˄ ˅ arrows on the edges of the maze (tap or hold). The rest of the family follows the leader.
 - **Change leader:** Tap one of the 4 family portraits in the family strip beside the maze (the leader glows in their color), or press keys 1–4. Q or Right Ctrl cycles through the family.
