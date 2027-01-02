@@ -11,7 +11,6 @@ board.replaceChildren(track);
 const progress = byId('trail-progress');
 const narrow = matchMedia('(max-width: 40rem)');
 const phone = matchMedia('(pointer: coarse) and (max-width: 40rem), (pointer: coarse) and (max-height: 32rem)');
-const languageKey = 'lantern-trail-language';
 const playScreen = byId('play-screen');
 const dialog = byId('crossing');
 const timeUpDialog = byId('time-up');
@@ -19,13 +18,8 @@ const keyboard = {
   arrowup: 'up', w: 'up', arrowleft: 'left', a: 'left',
   arrowdown: 'down', s: 'down', arrowright: 'right', d: 'right',
 };
-// Basque by default; a language picked from the help menu is remembered.
+// Nothing is saved in the browser: every visit starts in Basque.
 let language = 'eu';
-try {
-  if (Object.hasOwn(messages, localStorage.getItem(languageKey))) language = localStorage.getItem(languageKey);
-} catch {
-  // Storage can be unavailable (private mode); Basque is used.
-}
 let state = null;
 let rendered = null;
 let crossingFocus = null;
@@ -660,11 +654,6 @@ window.addEventListener('resize', () => {
 });
 byId('switch-language').addEventListener('click', () => {
   language = text('otherLanguageCode');
-  try {
-    localStorage.setItem(languageKey, language);
-  } catch {
-    // Ignore storage failures; the switch still applies until the page reloads.
-  }
   toggleHelpMenu(false);
   localize();
   render();

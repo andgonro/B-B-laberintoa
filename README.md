@@ -26,7 +26,7 @@ Open http://127.0.0.1:8000 in a modern browser. For a physical tablet, open the 
 
 The longer mazes scroll left and right as the leader walks, like a side-scrolling platformer. The strip under the board shows where the leader, the lantern and the exit are. On phones the squares stay big enough for small fingers, so the maze also scrolls up and down; the ˄ ˅ arrows on the board glow when there is more maze above or below. Those edge arrows (‹ › ˄ ˅) are always on the board and are buttons too: tap or hold one to walk the leader that way. The game is best played with the phone sideways: a slim top row holds the restart button, the maze number, the speech bubble, the clock and the stars, the maze fills the rest of the screen and the family strip runs down the right edge, like a handheld console. Long messages scroll inside the bubble. On Android, starting a maze also switches to full screen and holds landscape.
 
-The game starts in Euskara (Basque). To play in English, open the **?** help menu during a maze and pick **🌐 In English** (or **🌐 Euskaraz** to switch back); progress is kept and the choice is remembered. Game progress is not saved: reloading the page starts again at the trail map, where any level can be picked.
+The game starts in Euskara (Basque). To play in English, open the **?** help menu during a maze and pick **🌐 In English** (or **🌐 Euskaraz** to switch back); progress in the current visit is kept. Nothing is saved in the browser: reloading the page starts again in Euskara at the trail map, where any level can be picked.
 
 All characters and artwork are original and drawn with inline SVG, so the game needs no image files.
 
