@@ -13,18 +13,23 @@
       <span class="brand" data-text="brand"></span>
     </header>
     <main>
-      <section id="title-screen" class="screen cover" aria-labelledby="title">
-        <div class="hero-lantern" aria-hidden="true"></div>
-        <div class="family-lineup" aria-hidden="true"></div>
-        <p class="eyebrow" data-text="tagline"></p>
-        <h1 id="title" data-text="title"></h1>
-        <p data-text="intro"></p>
-        <div class="cover-buttons">
-          <button id="continue" class="primary" type="button" hidden></button>
-          <button id="start" class="primary" data-text="start"></button>
+      <section id="title-screen" class="screen map-screen" aria-labelledby="title">
+        <div class="map-head">
+          <div class="map-heading">
+            <p class="eyebrow" data-text="tagline"></p>
+            <h1 id="title" data-text="title"></h1>
+          </div>
+          <p class="map-intro" data-text="intro"></p>
         </div>
         <p class="rotate-hint" data-text="rotate"></p>
-        <p class="small" data-text="session"></p>
+        <div class="map-wrap">
+          <button class="map-scroll left" type="button" data-scroll="-1" data-label="mapLeft" tabindex="-1">&lsaquo;</button>
+          <div id="map" class="map" role="group" data-label="toMap">
+            <div id="map-track" class="map-track"></div>
+          </div>
+          <button class="map-scroll right" type="button" data-scroll="1" data-label="mapRight" tabindex="-1">&rsaquo;</button>
+        </div>
+        <p class="map-pick" data-text="pick"></p>
       </section>
 
       <section id="play-screen" class="screen play" aria-labelledby="level-title" hidden>
@@ -75,6 +80,7 @@
             <div id="help-menu" class="help-menu" role="menu" hidden>
               <button type="button" role="menuitem" data-info="hint" data-text="hint"></button>
               <button type="button" role="menuitem" data-info="legend" data-text="legend"></button>
+              <button id="to-map" class="to-map" type="button" role="menuitem" data-text="toMap"></button>
               <button id="switch-language" class="switch-language" type="button" role="menuitem" data-text="otherLanguage"></button>
             </div>
           </div>

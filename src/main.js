@@ -11,7 +11,6 @@ board.replaceChildren(track);
 const progress = byId('trail-progress');
 const narrow = matchMedia('(max-width: 40rem)');
 const phone = matchMedia('(pointer: coarse) and (max-width: 40rem), (pointer: coarse) and (max-height: 32rem)');
-const saveKey = 'lantern-trail-save';
 const languageKey = 'lantern-trail-language';
 const playScreen = byId('play-screen');
 const dialog = byId('crossing');
@@ -47,26 +46,6 @@ const textOr = (key, fallback, values) => (Object.hasOwn(messages[language], key
 const columnOf = (level, position) => position % level.width;
 const rowOf = (level, position) => Math.floor(position / level.width);
 
-function loadSave() {
-  try {
-    const save = JSON.parse(localStorage.getItem(saveKey));
-    if (Number.isInteger(save?.index) && save.index > 0 && save.index < levels.length && Number.isInteger(save.banked)) {
-      return save;
-    }
-  } catch {
-    // Storage can be unavailable (private mode); progress is then not kept.
-  }
-  return null;
-}
-
-function storeProgress() {
-  try {
-    if (state.finished) localStorage.removeItem(saveKey);
-    else localStorage.setItem(saveKey, JSON.stringify({ index: state.index, banked: state.banked }));
-  } catch {
-    // Ignore storage failures; the game still works without saving.
-  }
-}
 const setText = (id, value) => {
   const element = byId(id);
   if (element.textContent !== value) element.textContent = value;
@@ -387,16 +366,102 @@ setInterval(() => {
   lastTick = now;
 }, 200);
 
+// Trail map: every level is open; levels finished during this visit get a tick and their stars (nothing is saved).
+const map = byId('map');
+const mapTrack = byId('map-track');
+const mapFamily = document.createElement('div');
+mapFamily.className = 'map-family';
+mapFamily.setAttribute('aria-hidden', 'true');
+mapFamily.innerHTML = members.map((member) => `<span class="lineup-dog ${member}">${characterSvg(member)}</span>`).join('');
+const cleared = new Map();
+let mapFocus = 0;
+const themeLook = {
+  garden: ['#5f9e4a', '🌻'], rain: ['#4f8c9d', '☔'], hill: ['#8d6aa6', '⛰️'], meadow: ['#86a537', '🌾'],
+  forest: ['#2f6a3c', '🌲'], beach: ['#3f9fa8', '🐚'], town: ['#a8624a', '🏠'], marsh: ['#5c7a5a', '🐸'],
+  snow: ['#6c9cb4', '❄️'], canyon: ['#b8603a', '🌵'], night: ['#3a4a8a', '🌙'],
+};
+const mapSpot = (index) => ({ x: index + 0.5, y: 52 + 19 * Math.sin(index * 1.15) });
+
+const mapNodes = levels.map((level, index) => {
+  const { x, y } = mapSpot(index);
+  const node = document.createElement('button');
+  node.type = 'button';
+  node.className = 'map-node';
+  node.style.left = `${(x / levels.length) * 100}%`;
+  node.style.top = `${y}%`;
+  node.style.setProperty('--theme', themeLook[level.theme][0]);
+  node.innerHTML = `<span class="map-icon" aria-hidden="true">${themeLook[level.theme][1]}</span>
+    <span class="map-check" aria-hidden="true" hidden>✓</span>
+    <span class="map-number" aria-hidden="true">${index + 1}</span>
+    <span class="map-stars" aria-hidden="true" hidden></span>
+    <span class="map-name" aria-hidden="true"></span>`;
+  node.addEventListener('click', () => start(index));
+  return node;
+});
+{
+  const points = levels.map((_, index) => mapSpot(index));
+  const route = points.map(({ x, y }, index) => (index === 0 ? `M${x} ${y}`
+    : `C${points[index - 1].x + 0.5} ${points[index - 1].y} ${x - 0.5} ${y} ${x} ${y}`)).join(' ');
+  mapTrack.style.setProperty('--count', levels.length);
+  mapTrack.style.backgroundImage = `linear-gradient(90deg, ${levels.map((level, index) =>
+    `${themeLook[level.theme][0]}66 ${((index + 0.5) / levels.length) * 100}%`).join(', ')})`;
+  mapTrack.innerHTML = `<div class="map-layer"><svg class="map-trail" viewBox="0 0 ${levels.length} 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="road" d="${route}"/><path class="dashes" d="${route}"/></svg></div>`;
+  mapTrack.firstChild.append(...mapNodes, mapFamily);
+}
+
+function renderMap() {
+  mapNodes.forEach((node, index) => {
+    const title = text(`${levels[index].id}Title`);
+    const done = cleared.has(index);
+    node.querySelector('.map-name').textContent = title;
+    node.querySelector('.map-check').hidden = !done;
+    const starBadge = node.querySelector('.map-stars');
+    starBadge.hidden = !cleared.get(index);
+    starBadge.textContent = `★ ${cleared.get(index) ?? 0}`;
+    node.classList.toggle('done', done);
+    node.classList.toggle('next', index === mapFocus);
+    const label = `${text('level', { number: index + 1 })}: ${title}`;
+    node.setAttribute('aria-label', done ? `${label}, ${text('mapDone', { count: cleared.get(index) })}` : label);
+  });
+  mapFamily.style.left = mapNodes[mapFocus].style.left;
+  mapFamily.style.top = mapNodes[mapFocus].style.top;
+}
+
+function centerMap() {
+  const node = mapNodes[mapFocus];
+  map.scrollTo({ left: node.offsetLeft - map.clientWidth / 2, behavior: 'instant' });
+  updateMapArrows();
+}
+
+function updateMapArrows() {
+  const end = map.scrollWidth - map.clientWidth - 2;
+  for (const arrow of document.querySelectorAll('.map-scroll')) {
+    arrow.disabled = Number(arrow.dataset.scroll) < 0 ? map.scrollLeft <= 2 : map.scrollLeft >= end;
+  }
+}
+
+function showMap() {
+  stopWalking();
+  toggleHelpMenu(false);
+  infoOpen = null;
+  infoPanel.hidden = true;
+  if (dialog.open) dialog.close();
+  if (timeUpDialog.open) timeUpDialog.close();
+  if (state && !state.finished) mapFocus = state.index;
+  state = null;
+  rendered = null;
+  render();
+  mapNodes[mapFocus].focus({ preventScroll: true });
+}
+
 function render() {
   byId('title-screen').hidden = state !== null;
   playScreen.hidden = state === null || state.finished;
   byId('end-screen').hidden = !state?.finished;
   if (!state) {
-    const save = loadSave();
-    const resume = byId('continue');
-    resume.hidden = !save;
-    byId('start').classList.toggle('primary', !save);
-    if (save) resume.textContent = text('continueAt', { number: save.index + 1 });
+    renderMap();
+    requestAnimationFrame(centerMap);
     return;
   }
   const stars = text('stars', { count: totalStars(state) });
@@ -522,10 +587,14 @@ function closeInfo(refocus = true) {
 
 function send(action) {
   if (infoOpen !== null) return;
+  const before = state;
   const previous = state.index;
   state = play(levels, state, action);
   if (state.index !== previous || action.type === 'restart') elapsed = 0;
-  if (state.index !== previous || state.finished) storeProgress();
+  if (state.index !== previous || state.finished) {
+    cleared.set(previous, Math.max(cleared.get(previous) ?? 0, before.stars.length));
+    mapFocus = state.finished ? previous : state.index;
+  }
   render();
   if (state.finished) byId('end-title').focus();
   else if (state.index !== previous) showInfo('intro');
@@ -581,7 +650,7 @@ function start(index = 0, banked = 0) {
   state = newGame(levels, index, banked);
   elapsed = 0;
   rendered = null;
-  storeProgress();
+  mapFocus = index;
   render();
   showInfo('intro');
 }
@@ -601,11 +670,28 @@ byId('switch-language').addEventListener('click', () => {
   render();
   board.focus({ preventScroll: true });
 });
-byId('start').addEventListener('click', () => start());
-byId('replay').addEventListener('click', () => start());
-byId('continue').addEventListener('click', () => {
-  const save = loadSave();
-  if (save) start(save.index, save.banked);
+byId('replay').addEventListener('click', showMap);
+byId('to-map').addEventListener('click', showMap);
+map.addEventListener('scroll', updateMapArrows, { passive: true });
+// A mouse wheel scrolls the map sideways on desktop.
+map.addEventListener('wheel', (event) => {
+  if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+  event.preventDefault();
+  map.scrollBy({ left: event.deltaY, behavior: 'instant' });
+}, { passive: false });
+for (const arrow of document.querySelectorAll('.map-scroll')) {
+  arrow.addEventListener('click', () => {
+    map.scrollBy({ left: Number(arrow.dataset.scroll) * map.clientWidth * 0.7, behavior: 'smooth' });
+  });
+}
+map.addEventListener('keydown', (event) => {
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+  const index = mapNodes.indexOf(document.activeElement);
+  if (!step || index === -1) return;
+  event.preventDefault();
+  const next = mapNodes[Math.min(levels.length - 1, Math.max(0, index + step))];
+  next.focus({ preventScroll: true });
+  map.scrollTo({ left: next.offsetLeft - map.clientWidth / 2, behavior: 'smooth' });
 });
 narrow.addEventListener('change', () => {
   if (!state || state.finished) return;
@@ -719,3 +805,6 @@ playScreen.addEventListener('focusout', (event) => {
 
 localize();
 render();
+window.addEventListener('resize', () => {
+  if (!state) centerMap();
+});
